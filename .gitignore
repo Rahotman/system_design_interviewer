@@ -1,0 +1,19 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+
+# Build
+dist/
+build/
+.vite/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Brain/Artifacts
+.gemini/
+brain/
