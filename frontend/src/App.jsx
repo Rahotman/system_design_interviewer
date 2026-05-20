@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Send, AlertTriangle, Loader2, Edit3, MessageSquare,
   MonitorPlay, ClipboardList, Scale, Zap, Brain, ChevronLeft,
-  Info, Bug, Code2, Layers, Server
+  Info, Bug, Code2, Layers, Server, Building2
 } from 'lucide-react';
 import mermaid from 'mermaid';
 import { CATEGORIES, QUESTIONS } from './data/questions';
@@ -10,7 +10,7 @@ import { CATEGORIES, QUESTIONS } from './data/questions';
 const API_URL = 'http://localhost:5001/api/chat';
 
 const ICON_MAP = {
-  MonitorPlay, ClipboardList, AlertTriangle, Scale, Zap, Brain, Bug, Code2, Layers, Server,
+  MonitorPlay, ClipboardList, AlertTriangle, Scale, Zap, Brain, Bug, Code2, Layers, Server, Building2,
 };
 
 const MODE_LABELS = {

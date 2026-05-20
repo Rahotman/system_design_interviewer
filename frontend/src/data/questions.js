@@ -79,6 +79,14 @@ export const CATEGORIES = [
     description: 'Auto-config, starters, actuator, security, data, testing, and microservices',
     mode: 'qbank',
   },
+  {
+    id: 'architecture_thinking',
+    label: 'Architectural Thinking & Patterns',
+    icon: 'Building2',
+    color: '#c084fc',
+    description: 'Learn how architects decide — CQRS, Event Sourcing, DDD, Hexagonal, Strangler Fig, and the forcing functions behind every choice',
+    mode: 'qbank',
+  },
 ];
 
 export const QUESTIONS = {
@@ -254,6 +262,63 @@ export const QUESTIONS = {
     { id: 'sb14', title: 'Spring Boot with Kafka — Producer & Consumer Config',    scenario: 'Explain how to configure Spring Kafka — KafkaTemplate for producing, @KafkaListener for consuming, consumer group config, manual offset commit, error handling with @RetryableTopic, and dead letter topics.' },
     { id: 'sb15', title: 'Spring Boot Performance Tuning & Common Pitfalls',       scenario: 'List and explain at least 5 common Spring Boot performance pitfalls — e.g. N+1 queries, eager-loading entire entities, synchronous @Scheduled tasks blocking the executor, connection pool misconfiguration, and unnecessary @ComponentScan breadth.' },
   ],
+
+  architecture_thinking: [
+    { id: 'at1',  title: 'What Is CQRS and When Does It Earn Its Complexity?',
+      scenario: 'Explain CQRS — how separating command (write) and query (read) models works structurally. Then reason through the forcing functions: under what business or scale conditions does CQRS justify its cost? What does it NOT solve, and when is it over-engineering?' },
+
+    { id: 'at2',  title: 'Event Sourcing vs Traditional CRUD — The Architectural Decision',
+      scenario: 'Your team is building a financial ledger. Compare Event Sourcing (storing every state change as an immutable event) against traditional CRUD (storing current state). Walk through the forcing functions: audit requirements, temporal queries, complexity cost, and team maturity. When do you choose each?' },
+
+    { id: 'at3',  title: 'Domain-Driven Design — Bounded Contexts & Team Boundaries',
+      scenario: 'Explain Bounded Contexts in DDD. How does Conway\'s Law connect org structure to system architecture? Given a large e-commerce system (catalog, orders, payments, shipping, notifications), how would you identify and draw Bounded Context boundaries, and what integration patterns (shared kernel, ACL, open host) would you use between them?' },
+
+    { id: 'at4',  title: 'Hexagonal Architecture — Why Isolate the Domain?',
+      scenario: 'Explain Hexagonal Architecture (Ports & Adapters). What problem does it solve that a traditional layered architecture does not? Walk through a real example — how would you structure a payment processing service using hexagonal architecture so that switching from REST to gRPC or from PostgreSQL to MongoDB requires no domain logic changes?' },
+
+    { id: 'at5',  title: 'Strangler Fig — Migrating a Monolith Without Big Bang Rewrites',
+      scenario: 'Your team inherits a 10-year-old monolith that processes orders. Business wants new features but the code is unmaintainable. Explain the Strangler Fig pattern — how do you incrementally extract microservices while the monolith stays live? What routing mechanism do you use? What is the order of extraction? What are the failure modes?' },
+
+    { id: 'at6',  title: 'Backend for Frontend (BFF) — When One API Is Not Enough',
+      scenario: 'Your mobile app needs a lightweight API (low bandwidth, few fields) while your web app needs rich nested data and your partner API needs a stable versioned interface. Explain the BFF pattern. When does it help vs hurt? How do you avoid BFF sprawl? How does it interact with a shared API gateway?' },
+
+    { id: 'at7',  title: 'The Outbox Pattern — Guaranteed Event Publishing Without 2PC',
+      scenario: 'Your order service must persist an order to the DB AND publish an "order.created" event to Kafka atomically. Using a message queue directly risks lost events if the service crashes between the DB write and the Kafka publish. Explain the Outbox pattern — how it works, the transactional guarantee it provides, and the CDC (Change Data Capture) approach to reading it.' },
+
+    { id: 'at8',  title: 'Saga Pattern — Orchestration vs Choreography',
+      scenario: 'You are building a distributed checkout flow: reserve inventory → charge payment → ship order. Each step is a separate microservice. Compare Orchestration-based Saga (a central coordinator, e.g. using Temporal) vs Choreography-based Saga (services react to events). What are the forcing functions that guide this choice? How do you handle partial failure and compensating transactions?' },
+
+    { id: 'at9',  title: 'Conway\'s Law — Architecture Follows Organization',
+      scenario: 'Two teams share ownership of a monolithic e-commerce service. They constantly conflict over deployments and the codebase. Explain Conway\'s Law and its inverse — how do you restructure the team AND the system together? What is the Reverse Conway Maneuver? Give a concrete example of how org structure should drive service boundary decisions.' },
+
+    { id: 'at10', title: 'Clean Architecture vs Layered Architecture',
+      scenario: 'Explain the difference between a traditional 3-tier layered architecture (Controller → Service → Repository) and Clean Architecture (Uncle Bob). What dependency rule does Clean Architecture enforce and why? What problem does it solve that layered architecture cannot? When is the added structure worth the overhead?' },
+
+    { id: 'at11', title: 'The Bulkhead Pattern — Failure Isolation by Design',
+      scenario: 'Your API gateway calls 5 downstream services. One slow service starts holding threads, eventually starving the thread pool and taking down all 5 routes. Explain the Bulkhead pattern — how thread pool isolation, semaphore isolation, and process isolation work. How would you apply this in Spring Boot with Resilience4j? What are the sizing tradeoffs?' },
+
+    { id: 'at12', title: 'Sidecar Pattern — Cross-Cutting Concerns Without Code Changes',
+      scenario: 'Your organization wants to add distributed tracing, mTLS, and retry logic to 20 microservices written in Java, Go, and Python. Explain the Sidecar pattern and how a service mesh (Istio/Linkerd) implements it. What concerns belong in the sidecar vs the application? When does a service mesh add too much operational complexity?' },
+
+    { id: 'at13', title: '"Audit Trail Required" — Which Architecture Patterns Apply?',
+      scenario: 'A healthcare client says: "We need a complete, tamper-proof history of every change to a patient record — who changed what, when, and what it was before." Walk through how this requirement drives architectural decisions — Event Sourcing, append-only logs, CQRS read models for current state, and audit projection. What forcing function is at play and how does it cascade into design?' },
+
+    { id: 'at14', title: '"Teams Fighting Over a Shared Database" — How Do You Fix It?',
+      scenario: 'Three microservices (Orders, Inventory, Shipping) all read and write the same PostgreSQL database. Schema changes break multiple services, deployments are coordinated nightmares, and no one owns the data. As an architect, how do you diagnose this antipattern, draw new service boundaries, migrate to database-per-service, and manage the transition without downtime?' },
+
+    { id: 'at15', title: 'API Versioning Strategy — Architectural Commitment',
+      scenario: 'Your public REST API has 500 clients. You need to break a contract (rename a field, change a response shape). Walk through all API versioning strategies: URI versioning, header versioning, content negotiation, and consumer-driven contracts (Pact). What are the long-term architectural implications of each choice? How do you deprecate a version cleanly?' },
+
+    { id: 'at16', title: 'Operational Complexity Budget — The Hidden Architectural Constraint',
+      scenario: 'A 5-person startup wants to adopt microservices, Kafka, CQRS, and a service mesh on day one. As the architect, how do you evaluate "operational complexity budget"? Walk through the hidden costs of each pattern and make a concrete recommendation with justification. At what scale and team size does each pattern start paying for itself?' },
+
+    { id: 'at17', title: 'Anti-Corruption Layer (ACL) — Protecting Your Domain',
+      scenario: 'Your new e-commerce system must integrate with a legacy ERP whose data model is poorly structured and leaks implementation details into your domain. Explain the Anti-Corruption Layer pattern — what it does structurally, how it translates between models, and why it protects your Bounded Context. When should you build one vs adapt your domain to the external model?' },
+
+    { id: 'at18', title: 'The 6 Forcing Functions — How Architects Make Decisions',
+      scenario: 'You are presented with this problem: "We are building a real-time bidding platform — 10,000 bids/second, each bid must be accepted or rejected in under 50ms, winners must be auditable for legal review, and 3 independent teams will own different parts." Walk through ALL 6 architectural forcing functions (business requirements, scale, failure tolerance, rate of change, team structure, operational complexity) and derive an architecture from them.' },
+  ],
 };
+
 
 
